@@ -10,6 +10,16 @@ All papers are chapters of one book, with shared cross-references and a single b
     python3 tools/build_book.py          # builds book/book.pdf with latexmk
     python3 tools/build_book.py --force  # rebuild from scratch
 
+## The book as a graph
+
+`tools/book_graph.py` reads the book's LaTeX source and builds a graph of it: parts, chapters, sections and every theorem-like statement (assumptions, propositions, theorems), with the references between them. It uses only the standard library, apart from `latexmk` for the PDF.
+
+    make graph                                   # JSON, Graphviz and a PDF map in build/graph/
+    python3 tools/book_graph.py --stats          # counts, cross-chapter links, problems found
+    python3 tools/book_graph.py --selftest
+
+Edges are read off the text and nothing is inferred: `ref` (a `\ref` within a chapter), `xref` (a `\ref` into another chapter) and `cites` (a `\cite`). A reference inside a justification, proof or rationale is charged to the statement it supports, so "proposition P refers to Q" means P's justification uses Q; a reference in the linking text of `book/book.tex` is charged to the chapter. It also reports undefined references, duplicate labels and missing bibliography entries. The design follows `oai_tree.py` from the [openai_math_yang_mills](https://github.com/brentharts/openai_math_yang_mills) fork (a tree of categories read from the source files, every edge traceable to a line of text, a JSON graph, and a document that lists the problems), but it does not reuse that code, which is built around Lean statements and sympy.
+
 ## Related work
 
 Later and complementary work from the Assumptions of Physics project (G. Carcassi, C. A. Aidala and collaborators):
