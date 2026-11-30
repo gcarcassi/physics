@@ -20,6 +20,13 @@ Later and complementary work from the Assumptions of Physics project (G. Carcass
 4. G. Carcassi, M. Landini, C. A. Aidala, *Classical mechanics as the high-entropy limit of quantum mechanics*, [arXiv:2411.00972](https://arxiv.org/abs/2411.00972).
 5. G. Carcassi, A. Oldofredi, C. A. Aidala, *A No-Go Theorem for ψ-ontic Models? Yes! Response to Criticisms*, [arXiv:2412.19182](https://arxiv.org/abs/2412.19182).
 
+### Arrow of time and irreversibility
+
+6. M. Castagnino, O. Lombardi, L. Lara, *The Global Arrow of Time as a Geometrical Property of the Universe*, Foundations of Physics 33(6), 877-912 (2003).
+7. I. Wolfson, *Quantum Inaccessibility*, [arXiv:2511.03843](https://arxiv.org/abs/2511.03843).
+
+Both are cited in the derivation (the "Time" paragraph of the infinitesimal reducibility rationale, and the Discussion). Deterministic and reversible evolution cannot define time or an arrow of time, so the book leaves this to another kind of process. Paper 6 defines a global arrow from spacetime geometry alone, without entropy (only the abstract was available when this was written). Paper 7 keeps the dynamics time-symmetric and places irreversibility in the loss of operational access to microstates, which resembles the derivation's unstated part; it is a preprint, and its resolution scale is an adopted operational one, not a sharp fundamental cutoff.
+
 ### How they connect
 
 - **Determinism and reversibility ⇒ unitary evolution.** The complete derivation reaches the Schroedinger equation from irreducibility plus deterministic and reversible evolution. Paper 1 proves the same equivalence in the standard vector-space formalism, under stated background assumptions (affine evolution of mixtures, time independence). Together they approach it from both ends: from physical assumptions to the structure, and from the formalism back to the assumptions.
@@ -28,4 +35,4 @@ Later and complementary work from the Assumptions of Physics project (G. Carcass
 - **Classical limit.** The derivation gets classical and quantum mechanics as parallel specializations (infinitesimal reducibility and irreducibility). Paper 4 gets the classical one as the high-entropy limit of the quantum one, as non-relativistic mechanics follows from relativity at low velocity. These do not conflict, but how the two pictures meet has not been worked out here.
 - **Realist models and mixtures.** Paper 5 argues that models treating mixtures as classical probability distributions over ontic states cannot reproduce quantum statistical mechanics, which supports the same point: quantum mixtures are not classical mixtures. Paper 3 defends the claim that Hilbert spaces have unphysical features, concerning how coordinate transformations act on states, and is more peripheral to the derivation.
 
-These are connections noticed while reading the abstracts and, for papers 1, 2, 3, 4 and 5, the main text; none has been checked line by line against the derivation.
+These connections come from reading abstracts and summaries of the papers, not from checking each against the derivation line by line.
