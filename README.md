@@ -1,7 +1,7 @@
 physics
 =======
 
-Works on foundations of physics
+Works on foundations of physics: the papers and notes of Gabriele Carcassi, with co-authors credited in each chapter of the book.
 
 ## Building the book
 
