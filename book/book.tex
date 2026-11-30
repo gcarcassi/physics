@@ -1,4 +1,4 @@
-% The book. Build with: python3 tools/build_papers.py --single
+% The book. Build with: python3 tools/build_book.py (or make)
 % Every chapter is the source of a former standalone paper, \input from its own
 % directory, so \ref/\cite work across chapters. Labels are prefixed per chapter
 % (cl:, ccm:, cd:, info:, ...).
@@ -30,8 +30,7 @@ of assumptions. Three shorter papers from 2014--2015 told the classical part of
 the story in a simpler way; their central idea is kept in the chapter and the rest
 has been merged into it. Part~II collects shorter, more tentative pieces that
 probe the same ideas from other directions: information, the Lagrangian, boosts
-in phase space, field theory and quantum hydrodynamics. The appendices hold
-supporting problems and a reference card.
+in phase space, field theory and quantum hydrodynamics.
 
 The chapters are compiled together from their sources, so they refer to one
 another by section, proposition and equation number. The opening page of each
@@ -126,37 +125,6 @@ it is a calculation set down with no accompanying commentary.
 \renewcommand{\theequation}{\thechapter.\arabic{equation}}\setcounter{equation}{0}
 \input{../2018FluidDynamicsQuantumNotes/notes}
 \endgroup
-
-\appendix
-
-\part{Appendices}
-
-\chapter{Math Problems}
-\chaptermeta{}{MathProblems/mathProblems.tex}{2016-07-26}
-The first appendix (2016) is a one-page list of open mathematical questions to
-be proved or disproved. They concern whether spaces of continuous functions are
-Hausdorff and second countable, and whether a measure invariant under a group of
-self-homeomorphisms exists. These are the kinds of facts that the derivation
-relies on when it makes the state space a topological space
-(proposition~\ref{cd:prop:topology}), evolution a self-homeomorphism
-(proposition~\ref{cd:prop:homeomorphism}) and counting a measure
-(proposition~\ref{cd:prop:integration}).
-
-\input{../MathProblems/mathProblems}
-
-\chapter{Reference Card: Complex Inner Product}
-\chaptermeta{}{ReferenceCards/ComplexInnerProduct.tex}{2015-07-16}
-The volume closes with a one-page illustrated reference card on the complex
-inner product (2015). It dates from the same days as the derivation and gives a
-geometric picture of the inner product that is defined for quantum states in
-proposition~\ref{cd:prop:inner_product}. It is the only landscape page in the
-volume.
-
-\begin{landscape}
-\begingroup\setlength{\parindent}{0pt}
-\input{../ReferenceCards/ComplexInnerProduct}
-\endgroup
-\end{landscape}
 
 \chapter*{Bibliography}
 \addcontentsline{toc}{chapter}{Bibliography}
