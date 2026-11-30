@@ -1,67 +1,8 @@
-\documentclass[10pt]{article}
-\usepackage{fixltx2e}
-\usepackage[orthodox,l2tabu,abort]{nag}
-
-% Page layout
-\usepackage[landscape,margin=0.5in]{geometry}
-\usepackage{multicol}
-\usepackage{xcolor}
-
-\usepackage{bbm}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{amsfonts}
-\usepackage{amsthm}
-
-
-\usepackage{tikz}
-\usetikzlibrary{calc}
-\usetikzlibrary{arrows.meta}
-
-% Title area
-\usepackage{titling} % Allows for use of date, author, etc. after \maketitle
-% Ref: http://tex.stackexchange.com/questions/3988/titlesec-versus-titling-mangling-thetitle
-\let\oldtitle\title
-\renewcommand{\title}[1]{\oldtitle{#1}\newcommand{\mythetitle}{#1}}
-\renewcommand{\maketitle}{%
-{\begin{center}\Large \mythetitle\end{center}}
-}
-
-% Document divisions
-\usepackage{titlesec}
-\setcounter{secnumdepth}{0}
-\titlespacing{\section}{0pt}{0pt}{0pt}
-\titlespacing{\subsection}{0pt}{0pt}{0pt}
-\usepackage{nopageno} % To keep \section from resetting page style
-
-\setlength{\parindent}{0pt} % disabling indentation by default
-
-% Lists
-\usepackage{enumitem} % for consistent formatting of lists
-\newlist{ttdesc}{description}{1}
-\setlist[ttdesc]{font=\ttfamily,noitemsep}
-\usepackage{calc} % for \widthof
-
-% Code
-\usepackage{listings}
-\lstset{language=[LaTeX]TeX,%
-  basicstyle=\itshape,%
-  keywordstyle=\normalfont\ttfamily,%
-  morekeywords={part,chapter,subsection,subsubsection,paragraph,subparagraph}%
-  }
-
-\usepackage{lipsum}
-
-\title{Complex Inner Product}
-\author{Gabriele Carcassi}
-\date{2015}
-
-\begin{document}
-\maketitle
+% Chapter source (converted from a standalone paper for the book; see book/book.tex).
+% Label prefix: ci:
 \begin{multicols}{2}
 
-\section{Inner product}
+\section*{Inner product}
 
 \begin{tikzpicture}[scale=1]
     \tikzstyle{axis}=[->,semithick,color=black]
@@ -124,7 +65,7 @@
 \vfill
 \columnbreak
 
-\section{Real part}
+\section*{Real part}
 \begin{center}
 \begin{tikzpicture}[scale=1]
     \tikzstyle{axis}=[->,semithick,color=black]
@@ -190,7 +131,7 @@
 Area&=(a_1+b_2)(a_2+b_1) - \textcolor{red}{a_1 b_1} - \textcolor{orange}{a_2 b_2} = a_1 a_2 + b_1 b_2 \\
 \end{align*}
 
-\section{Imaginary part}
+\section*{Imaginary part}
 \begin{center}
 \begin{tikzpicture}[scale=1]
     \tikzstyle{axis}=[->,semithick,color=black]
@@ -261,5 +202,4 @@ Area&=(a_1+a_2)(b_1+b_2) - \textcolor{red}{a_1 b_1} - \textcolor{orange}{a_2 b_2
 
 \end{multicols}
 
-\noindent Copyright \textcopyright{} \thedate{} \theauthor{}
-\end{document}
+\noindent Copyright \textcopyright{} 2015 Gabriele Carcassi
