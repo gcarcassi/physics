@@ -39,6 +39,20 @@ Later and complementary work from the Assumptions of Physics project (G. Carcass
 
 Both are cited in the derivation (the "Time" paragraph of the infinitesimal reducibility rationale, and the Discussion). Deterministic and reversible evolution cannot define time or an arrow of time, so the book leaves this to another kind of process. Paper 6 defines a global arrow from spacetime geometry alone, without entropy (only the abstract was available when this was written). Paper 7 keeps the dynamics time-symmetric and places irreversibility in the loss of operational access to microstates, which resembles the derivation's unstated part; it is a preprint, and its resolution scale is an adopted operational one, not a sharp fundamental cutoff.
 
+### OpenAI math release (context only)
+
+Manuscripts from the [OpenAI math release](https://github.com/openai/math) ([fork with a physics guide](https://github.com/brentharts/openai_math_yang_mills)), cited in the Discussion of the derivation and in the bibliography. The release describes its manuscripts as raw research data and not all are formally verified, so they are cited as context, not as support. Entry numbers are those of the release's `CONTENTS.md`; summaries were read, not the papers.
+
+8. [267] OpenAI, [Bose-Einstein condensation at positive temperature in the dilute hard-sphere gas](https://github.com/openai/math/blob/main/preprints/Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026/positive-temperature-hard-spheres.pdf). Cited next to the remark that the classical assumption fails for Bose-Einstein condensates.
+9. [364] OpenAI, [The Boltzmann-Grad limit for stable radial potentials on regular kinetic intervals](https://github.com/openai/math/blob/main/preprints/The-Boltzmann-Grad-limit-for-stable-radial-potentials-on-regular-kinetic-intervals-September-23-2026/paper.pdf).
+10. [363] OpenAI, [Nonuniqueness with local conservation for the hard-sphere Boltzmann equation](https://github.com/openai/math/blob/main/preprints/Nonuniqueness-with-local-conservation-for-the-hard-sphere-Boltzmann-equation-October-5-2026/paper.pdf). Papers 9 and 10 are cited with the arrow of time: kinetic theory derives an irreversible equation from reversible dynamics.
+11. [144] OpenAI, [A smooth three-torus diffeomorphism with simple Lebesgue spectrum](https://github.com/openai/math/blob/main/preprints/A-smooth-three-torus-diffeomorphism-with-simple-Lebesgue-spectrum-September-23-2026/paper.pdf).
+12. [145] OpenAI, [Rokhlin's multiple-mixing problem for one transformation](https://github.com/openai/math/blob/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf).
+13. [146] OpenAI, [Positive Metric Entropy for the Standard Map at Large Parameters](https://github.com/openai/math/blob/main/preprints/Positive-Metric-Entropy-for-the-Standard-Map-at-Large-Parameters-September-23-2026/paper.pdf). Papers 11 to 13 are results on invertible measure-preserving maps, which is how the derivation describes deterministic and reversible evolution.
+14. [362] OpenAI, [Global classical solutions of the three-dimensional relativistic Vlasov-Maxwell system](https://github.com/openai/math/blob/main/preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf). Distributions over relativistic phase space evolving under their own fields.
+
+In the book graph these appear as yellow note nodes that link to the release. Only the links are used; none of the release is copied here. These connections are thematic: none of these results is used in the derivation.
+
 ### How they connect
 
 - **Determinism and reversibility ⇒ unitary evolution.** The complete derivation reaches the Schroedinger equation from irreducibility plus deterministic and reversible evolution. Paper 1 proves the same equivalence in the standard vector-space formalism, under stated background assumptions (affine evolution of mixtures, time independence). Together they approach it from both ends: from physical assumptions to the structure, and from the formalism back to the assumptions.
