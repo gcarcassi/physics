@@ -1,0 +1,166 @@
+% The book. Build with: python3 tools/build_papers.py --single
+% Every chapter is the source of a former standalone paper, \input from its own
+% directory, so \ref/\cite work across chapters. Labels are prefixed per chapter
+% (cl:, ccm:, cd:, info:, ...).
+\input{preamble}
+
+\title{Foundations of Physics\\[0.6em]\large Collected Papers and Notes}
+\author{Compiled from the \texttt{physics} repository}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+This volume gathers, in one place, the papers and working notes kept in this
+repository. Their common thread is a single question: how much of classical and
+quantum particle mechanics follows from a few simple, physically motivated
+assumptions? The papers answer it by starting from how we identify and label the
+states of a system, requiring that evolution be deterministic and reversible, and
+asking what that forces on the mathematics.
+
+Part~I is the derivation itself, one long chapter. It starts from how states are
+distinguished and labeled, and obtains classical Hamiltonian mechanics,
+relativistic mechanics, Lagrangian mechanics and quantum mechanics from a handful
+of assumptions. Three shorter papers from 2014--2015 told the classical part of
+the story in a simpler way; their central idea is kept in the chapter and the rest
+has been merged into it. Part~II collects shorter, more tentative pieces that
+probe the same ideas from other directions: information, the Lagrangian, boosts
+in phase space, field theory and quantum hydrodynamics. The appendices hold
+supporting problems and a reference card.
+
+The chapters are compiled together from their sources, so they refer to one
+another by section, proposition and equation number. The opening page of each
+chapter says where it came from and how it connects to the others. Several of the
+later chapters are drafts or notes, and they are marked as such.
+
+\tableofcontents
+
+\mainmatter
+
+\part{Deriving Particle Mechanics}
+
+\chapter{From Physical Assumptions to Classical and Quantum Hamiltonian and Lagrangian Particle Mechanics}
+\shorttitle{Classical and Quantum Hamiltonian and Lagrangian Mechanics}
+\chaptermeta{Gabriele Carcassi, Christine A. Aidala, David J. Baker, Lydia Bieri}{2015CompleteDerivation/completeDerivation.tex}{2018-04-25}
+This chapter is the core of the volume: the full derivation (2015, last revised
+2018). It starts from physical distinguishability and from deterministic,
+reversible evolution. It obtains classical Hamiltonian mechanics when the system
+is infinitely reducible, quantum mechanics when it is irreducible, and Lagrangian
+mechanics under kinematic equivalence. It replaces three earlier papers
+(2014--2015) that derived the classical part by counting the labels that identify
+states. That argument is kept in section~\ref{cd:sec:counting}; the rest of what
+they contained is treated more carefully in the sections that follow. The earlier
+papers remain in the repository history, which also shows this text being revised
+in response to referees.
+
+\input{../2015CompleteDerivation/completeDerivation}
+
+\part{Drafts and Working Notes}
+
+\chapter{Hamiltonian Mechanics Is Conservation of Information}
+\chaptermeta{Gabriele Carcassi, Christine A. Aidala}{2017HamiltonianInformation/hamiltonianInformation.tex}{2017-11-14}
+The remaining chapters are less finished than the derivation. This one (2017)
+returns to the idea sketched in section~\ref{cd:sec:counting}, that Hamiltonian
+mechanics rests on conserving the number of distinguishable states, and reads it
+in terms of information. It shows that the canonical transformations, the
+symplectomorphisms of proposition~\ref{cd:prop:symplectomorphism}, are exactly the
+transformations that preserve information. The manuscript marks itself as a draft
+and a work in progress, and it is included in that spirit.
+
+\input{../2017HamiltonianInformation/hamiltonianInformation}
+
+\chapter{Notes on Understanding the Lagrangian}
+\chaptermeta{}{Notes/UnderstandingLagrangian.tex}{2017-02-16}
+The derivation treats the Lagrangian as a consequence of kinematic equivalence
+(section~\ref{cd:sec:Lagrangian}): under that assumption the Hamiltonian is convex
+in the momenta, so a Legendre transform exists (proposition~\ref{cd:prop:lagrangian}).
+This one-page note (2017) asks the question from the other side: when is the
+variational problem of minimizing or maximizing the action well defined? It
+conjectures that this requires the Lagrangian to be twice differentiable and
+convex in the velocities, in which case every Lagrangian has a Hamiltonian but
+not the other way round.
+
+\input{../Notes/UnderstandingLagrangian}
+
+\chapter{Notes on Galilean and Lorentz Transformations in Phase Space}
+\chaptermeta{}{Notes/GalileanLorentzTransformationInPhaseSpace.tex}{2017-03-18}
+These notes (2017) apply the phase-space viewpoint to changes of reference
+frame. For a Galilean boost the Hamiltonian turns out not to be invariant, and
+the notes trace the problem to treating time inconsistently, as a constant in the
+differentials but as an independent variable in the derivatives. The derivation's
+extended phase space (section~\ref{cd:sec:relativity}), in which time is a
+coordinate like the others, puts it on that footing and gives the relativistic
+Hamiltonian equations of proposition~\ref{cd:prop:relativistic_hamiltons_equations}.
+
+\input{../Notes/GalileanLorentzTransformationInPhaseSpace}
+
+\chapter{Notes on the Dirac (Spin) Equation and Classical Field Theory}
+\chaptermeta{}{2015FieldTheory/fieldTheory.tex}{2020-08-04}
+Here the extended phase space of section~\ref{cd:sec:relativity}, with coordinates
+for time, position, energy and momentum, is put to work. These working notes
+(the earliest in Part~II, dating from 2015) write the free-particle Hamiltonian
+in spacetime form and pass to the Klein--Gordon equation by replacing momenta
+with derivatives. They also give the spin degrees of freedom a Poisson-bracket
+treatment as a first step toward the Dirac equation, and then set out the
+notation for classical field theory. The derivation gives a classical equivalent of
+anti-particle states (proposition~\ref{cd:prop:antistates}), which is the setting
+for the Dirac equation. These are raw notes and make no attempt at exposition.
+
+\input{../2015FieldTheory/fieldTheory}
+
+\chapter{Notes on Quantum Hydrodynamics}
+\chaptermeta{}{2018FluidDynamicsQuantumNotes/notes.tex}{2018-12-12}
+The last chapter of Part~II (2018) returns to the quantum side. It writes the
+wave function in polar form, $\psi = r e^{i\theta}$, substitutes it into the
+Schr\"odinger equation of proposition~\ref{cd:prop:schroedinger_equation}, and
+separates real and imaginary parts to obtain a pair of equations for the
+amplitude and the phase in the language of fluid dynamics. Like the other notes,
+it is a calculation set down with no accompanying commentary.
+
+\begingroup
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}\setcounter{equation}{0}
+\input{../2018FluidDynamicsQuantumNotes/notes}
+\endgroup
+
+\appendix
+
+\part{Appendices}
+
+\chapter{Math Problems}
+\chaptermeta{}{MathProblems/mathProblems.tex}{2016-07-26}
+The first appendix (2016) is a one-page list of open mathematical questions to
+be proved or disproved. They concern whether spaces of continuous functions are
+Hausdorff and second countable, and whether a measure invariant under a group of
+self-homeomorphisms exists. These are the kinds of facts that the derivation
+relies on when it makes the state space a topological space
+(proposition~\ref{cd:prop:topology}), evolution a self-homeomorphism
+(proposition~\ref{cd:prop:homeomorphism}) and counting a measure
+(proposition~\ref{cd:prop:integration}).
+
+\input{../MathProblems/mathProblems}
+
+\chapter{Reference Card: Complex Inner Product}
+\chaptermeta{}{ReferenceCards/ComplexInnerProduct.tex}{2015-07-16}
+The volume closes with a one-page illustrated reference card on the complex
+inner product (2015). It dates from the same days as the derivation and gives a
+geometric picture of the inner product that is defined for quantum states in
+proposition~\ref{cd:prop:inner_product}. It is the only landscape page in the
+volume.
+
+\begin{landscape}
+\begingroup\setlength{\parindent}{0pt}
+\input{../ReferenceCards/ComplexInnerProduct}
+\endgroup
+\end{landscape}
+
+\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
+\markboth{Bibliography}{Bibliography}
+\input{references}
+
+\end{document}
