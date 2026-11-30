@@ -1,27 +1,6 @@
-\documentclass[aps,pra,10pt,twocolumn,floatfix,nofootinbib]{revtex4-1}
-
-\usepackage{bbm}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{amsfonts}
-\usepackage{amsthm}
-
-\newtheorem{thm}{Theorem}[section]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
-
-\theoremstyle{definition}
-\newtheorem{defn}[thm]{Definition}
-\newtheorem*{assump1}{Classical assumption}
-\newtheorem*{assump2}{Determinism and Reversibility assumption}
-
-\begin{document}
-
-\section{Notes for Galilean and Lorentz transformation in phase space}
-
-\subsection{Standard phase-space}
+% Chapter source (converted from a standalone paper for the book; see book/book.tex).
+% Label prefix: gal:
+\section{Standard phase space}
 
 Change of coordinates associated with Galilean boost.
 
@@ -90,9 +69,9 @@ It is canonical in the sense that $d\hat{q} \wedge d\hat{p} = dq \wedge dp$. But
 
 We have $\hat{H}= \frac{1}{a}H$. The Hamiltonian is not invariant, but rather changes as a covariant time component.
 
-\subsection{Extended phase-space}
+\section{Extended phase space}
 
-In extended phase space, the change of coordinates associated with Galilean boost is:
+This is the extended phase space of section~\ref{cd:sec:relativity}, with the canonical two-form of proposition~\ref{cd:prop:relativistic_symplectic_manifold}. The change of coordinates associated with Galilean boost is:
 
 \begin{align*}
 \hat{q} &= q + vt \\
@@ -152,5 +131,3 @@ The symplectic form $\omega = d\hat{q} \wedge d\hat{p} - d\hat{t} \wedge d\hat{E
 &- (\frac{1}{c} dq sinh \zeta + dt cosh \zeta) \wedge (- c dp sinh + dE cosh)\\
 &= (cosh^2 ) dq \wedge dp - dt \wedge dE + 2v dt \wedge dp
 \end{align*}
-
-\end{document}
