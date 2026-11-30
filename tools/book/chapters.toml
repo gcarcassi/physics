@@ -1,0 +1,185 @@
+# Chapter order, titles and framing text for `tools/build_papers.py --single`.
+#
+# Strings use TOML literal ''' quotes, so LaTeX backslashes can be written as-is.
+# `intro` is LaTeX placed on the chapter's opening page, before the paper itself;
+# it is where each chapter is tied to the one before it.
+# Optional keys per chapter: authors, part (starts a new \part), appendix (true on
+# the first appendix chapter), landscape (true for landscape PDFs).
+# Papers found in the repo but not listed here are appended at the end with a
+# title taken from their \title{} and no framing text.
+
+title = "Foundations of Physics"
+subtitle = "Collected Papers and Notes"
+author = "Compiled from the \\texttt{physics} repository"
+
+preface = '''
+This volume gathers, in one place, the papers and working notes kept in this
+repository. Their common thread is a single question: how much of classical and
+quantum particle mechanics follows from a few simple, physically motivated
+assumptions? The papers answer it by starting from how we identify and label the
+states of a system, requiring that evolution be deterministic and reversible, and
+asking what that forces on the mathematics.
+
+Part~I follows the main line of argument as it developed. It begins with a short
+derivation of Hamiltonian mechanics from the conservation of the cardinality of
+a set of labels, widens it to relativistic Hamiltonian and Lagrangian mechanics,
+and ends with the full treatment that adds quantum mechanics. Part~II collects
+shorter, more tentative pieces that probe the same ideas from other directions:
+information, the Lagrangian, boosts in phase space, field theory and quantum
+hydrodynamics. The appendices hold supporting problems and a reference card.
+
+Each paper is reproduced exactly as it was typeset, in its own layout and with
+its own page numbers. Only the chapter pages and this preface are new: the
+opening page of each chapter says where the paper came from and how it connects
+to the one before it. Several of the later chapters are drafts or notes, and
+they are marked as such.
+'''
+
+# ---------------------------------------------------------------- Part I
+
+[[chapter]]
+path = "2014ClassicalHamiltonianDerivation/classicalHamiltonianDerivation.tex"
+title = "From Physical Principles to Classical Hamiltonian Mechanics"
+authors = "Gabriele Carcassi"
+part = "Deriving Particle Mechanics"
+intro = '''
+The volume opens with the shortest statement of its central idea (June 2014).
+States are defined through the labels used to identify them. If the evolution
+is deterministic and reversible, the number of labels must be conserved, and
+this alone is shown to lead to Hamilton's equations, without any reference to
+Lagrangian mechanics. Everything that follows in this part is a widening of
+this argument.
+'''
+
+[[chapter]]
+path = "2014GeneralizedHamiltonian/generalizedHamiltonian.tex"
+title = "Generalized Hamiltonian Mechanics"
+authors = "Gabriele Carcassi"
+intro = '''
+The first chapter obtains Hamilton's equations for a particular choice of
+labels. This brief note, written the same summer, takes the next step its
+abstract names: generalizing the Hamiltonian formulation to any coordinate
+variables. It is very short and best read as a companion to the previous
+chapter rather than as a paper in its own right.
+'''
+
+[[chapter]]
+path = "2014CompleteClassicalMechanics/completeClassicalMechanics.tex"
+title = "From Physical Principles to Relativistic Classical Hamiltonian and Lagrangian Particle Mechanics"
+authors = "Gabriele Carcassi"
+intro = '''
+With the basic argument and its coordinate generalization in hand, this
+chapter (March 2015) turns it into a complete derivation of classical particle
+mechanics. Three assumptions are made explicit: infinite reducibility,
+deterministic and reversible evolution, and kinematic equivalence. From them
+come both the Hamiltonian and the Lagrangian formulations, consistent with
+relativistic electromagnetism. The authors state that the definitions were chosen
+so that they could later be extended to field theories and quantum mechanics,
+which is what the next chapter does.
+'''
+
+[[chapter]]
+path = "2015CompleteDerivation/completeDerivation.tex"
+title = "From Physical Assumptions to Classical and Quantum Hamiltonian and Lagrangian Particle Mechanics"
+authors = "Gabriele Carcassi, Christine A. Aidala, David J. Baker, Lydia Bieri"
+intro = '''
+This is the longest and most complete chapter, and the point toward which the
+earlier ones were building. It keeps the classical results of the previous
+chapter, now with a larger group of authors, and adds the quantum case: a
+system that is infinitesimally reducible gives classical Hamiltonian mechanics,
+while an irreducible one gives quantum mechanics. The states form a topological
+space and evolution is a self-homeomorphism, so the mathematics is more
+careful than in the earlier chapters. The repository history shows this text
+going through revisions in response to referees.
+'''
+
+# --------------------------------------------------------------- Part II
+
+[[chapter]]
+path = "2017HamiltonianInformation/hamiltonianInformation.tex"
+title = "Hamiltonian Mechanics Is Conservation of Information"
+authors = "Gabriele Carcassi, Christine A. Aidala"
+part = "Drafts and Working Notes"
+intro = '''
+The remaining chapters are less finished than those in Part~I. This one
+(2017) returns to the theme of the opening chapter, that Hamiltonian mechanics
+rests on conserving the number of distinguishable states, and reads it in terms
+of information: it shows that the canonical transformations are exactly the
+transformations that preserve information. The manuscript marks itself as a draft and a work in progress, and it is included in that spirit.
+'''
+
+[[chapter]]
+path = "Notes/UnderstandingLagrangian.tex"
+title = "Notes on Understanding the Lagrangian"
+intro = '''
+Part~I treated the Lagrangian as a consequence of kinematic equivalence. This
+one-page note (2017) asks the question from the other side: when is the
+variational problem of minimizing or maximizing the action actually well
+defined? It conjectures that this requires the Lagrangian to be twice
+differentiable and convex in the velocities, in which case every Lagrangian has
+a Hamiltonian but not the other way round. This is the same asymmetry that
+the Part~I derivations lead to.
+'''
+
+[[chapter]]
+path = "Notes/GalileanLorentzTransformationInPhaseSpace.tex"
+title = "Notes on Galilean and Lorentz Transformations in Phase Space"
+intro = '''
+These notes (2017) apply the phase-space viewpoint to changes of reference
+frame. For a Galilean boost the Hamiltonian turns out not to be invariant, and
+the notes trace the problem to treating time inconsistently, as a constant in
+the differentials but as an independent variable in the derivatives. The
+extended phase space of the next chapter, in which time is a coordinate like the others, puts it on that footing.
+'''
+
+[[chapter]]
+path = "2015FieldTheory/fieldTheory.tex"
+title = "Notes on the Dirac (Spin) Equation and Classical Field Theory"
+intro = '''
+Here the extended phase space, with coordinates for time, position, energy and
+momentum, is put to work. These working notes (the earliest in Part~II,
+dating from 2015) write the free-particle Hamiltonian in spacetime form and pass
+to the Klein--Gordon equation by replacing momenta with derivatives. They also
+give the spin degrees of freedom a Poisson-bracket treatment as a first
+step toward the Dirac equation, and then set out the notation for classical field theory.
+They are raw notes and make no attempt at exposition.
+'''
+
+[[chapter]]
+path = "2018FluidDynamicsQuantumNotes/notes.tex"
+title = "Notes on Quantum Hydrodynamics"
+intro = '''
+The last chapter of Part~II (2018) returns to the quantum side. It writes the
+wave function in polar form, $\psi = r e^{i\theta}$, substitutes it into the
+Schr\"odinger equation, and separates real and imaginary parts to obtain a pair of
+equations for the amplitude and the phase in the language of fluid dynamics. Like
+the other notes, it is a calculation set down with no accompanying commentary.
+'''
+
+# ------------------------------------------------------------ Appendices
+
+[[chapter]]
+path = "MathProblems/mathProblems.tex"
+title = "Math Problems"
+appendix = true
+part = "Appendices"
+intro = '''
+The first appendix (2016) is a one-page list of open mathematical questions to be proved or
+disproved. They concern whether spaces of continuous functions are Hausdorff
+and second countable, and whether a measure invariant under a group of
+self-homeomorphisms exists. These are the kinds of topological and measure-theoretic
+facts that the derivations in Part~I take for granted, where the state space is a topological space
+and evolution is a self-homeomorphism.
+'''
+
+[[chapter]]
+path = "ReferenceCards/ComplexInnerProduct.tex"
+title = "Reference Card: Complex Inner Product"
+landscape = true
+intro = '''
+The volume closes with a one-page illustrated reference card on the complex
+inner product (2015). It dates from the same days as the full derivation
+and gives a geometric picture of the inner product, a notion that also appears in the
+full derivation's treatment of the quantum case. It is the only landscape page
+in the volume.
+'''
