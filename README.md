@@ -12,6 +12,8 @@ All papers are chapters of one book, with shared cross-references and a single b
 
 ## The book as a graph
 
+![fig](book/graph.svg)
+
 `tools/book_graph.py` reads the book's LaTeX source and builds a graph of it: parts, chapters, sections and every theorem-like statement (assumptions, propositions, theorems), with the references between them. It uses only the standard library, apart from `latexmk` for the PDF.
 
     make graph                                   # JSON, Graphviz and a PDF map in build/graph/
