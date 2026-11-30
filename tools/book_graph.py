@@ -51,6 +51,7 @@ class Node:
     file: str = ""
     line: int = 0
     labelled: bool = True     # False for a statement with no \label (its id is made up)
+    url: str = ""             # for a bibliography entry that carries a \url{...}
 
 
 @dataclass
@@ -58,7 +59,7 @@ class Graph:
     nodes: dict = field(default_factory=dict)         # id -> Node
     edges: collections.Counter = field(default_factory=collections.Counter)   # (src, dst, kind) -> count
     problems: list = field(default_factory=list)
-    bib: dict = field(default_factory=dict)           # key -> text
+    bib: dict = field(default_factory=dict)           # key -> (text, url)
 
     def add(self, n: Node) -> Node:
         if n.id in self.nodes:
@@ -107,10 +108,13 @@ def theorem_envs(preamble: str) -> set:
 
 
 def bibliography(text: str) -> dict:
-    out = {}
-    for m in re.finditer(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", strip_comments(text)):
+    """key -> (plain text, url or "") for every \\bibitem; the url is the first \\url{...} of the entry."""
+    out, text = {}, strip_comments(text)
+    for m in re.finditer(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", text):
         end = text.find("\\bibitem", m.end())
-        out[m.group(1).strip()] = plain(text[m.end(): end if end > 0 else len(text)], 120)
+        body = text[m.end(): end if end > 0 else len(text)]
+        u = re.search(r"\\url\{([^}]*)\}", body)
+        out[m.group(1).strip()] = (plain(re.sub(r"\\url\{[^}]*\}", "", body), 120), u.group(1) if u else "")
     return out
 
 
@@ -329,7 +333,7 @@ def build(root: pathlib.Path = ROOT) -> Graph:
                     continue
                 bid = "bib:" + key
                 if bid not in g.nodes:
-                    g.add(Node(bid, "bib", g.bib[key]))
+                    g.add(Node(bid, "bib", g.bib[key][0], url=g.bib[key][1]))
                 g.edges[(src, bid, "cites")] += 1
                 continue
             dst = alias.get(tgt)
@@ -387,7 +391,9 @@ def to_json(g: Graph) -> dict:
 
 def to_dot(g: Graph) -> str:
     """Chapters as clusters; only statements that take part in a cross-chapter link are drawn."""
-    shown = {s for (s, d, k) in g.edges if k == "xref"} | {d for (s, d, k) in g.edges if k == "xref"}
+    linked = {(s, d) for (s, d, k) in g.edges if k == "cites" and g.nodes[d].url}
+    shown = ({s for (s, d, k) in g.edges if k == "xref"} | {d for (s, d, k) in g.edges if k == "xref"}
+             | {s for s, d in linked})
     chapters = [n for n in g.nodes.values() if n.kind == "chapter"]
     lines = ["digraph book {", "  rankdir=LR; node [shape=box, fontsize=10]; compound=true;"]
     for ch in chapters:
@@ -399,9 +405,15 @@ def to_dot(g: Graph) -> str:
                 label = (n.env + " " if n.env else "") + nid.split("#")[-1] if "#" in nid else nid
                 lines.append(f'    "{nid}" [label="{label}\\n{n.title[:30].replace(chr(34), "")}"];')
         lines.append("  }")
+    for bid in sorted({d for s, d in linked}):
+        t = g.nodes[bid].title.replace('"', "")
+        lines.append(f'  "{bid}" [shape=note, style=filled, fillcolor=lightyellow, URL="{g.nodes[bid].url}", '
+                     f'label="{t[:40]}"];')
     for (s, d, k), c in sorted(g.edges.items()):
         if k == "xref":
             lines.append(f'  "{s}" -> "{d}" [label="{c}"];')
+        elif (s, d) in linked and k == "cites":
+            lines.append(f'  "{s}" -> "{d}" [style=dashed];')
     lines.append("}")
     return "\n".join(lines)
 
@@ -436,6 +448,15 @@ def to_markdown(g: Graph) -> str:
     out += ["", "## Most referenced statements", ""]
     for nid, c in most_referenced(g):
         out.append(f"- {label(g, nid)}  ({c}; in {g.nodes[nid].chapter})")
+    ext = collections.defaultdict(list)
+    for (sname, dname, k), c in sorted(g.edges.items()):
+        if k == "cites" and g.nodes[dname].url:
+            ext[dname].append(sname)
+    if ext:
+        out += ["", "## Cited works with a link", ""]
+        for bid, srcs in ext.items():
+            where = ", ".join(f"`{x}`" for x in srcs)
+            out.append(f"- {g.nodes[bid].title}  <{g.nodes[bid].url}>  cited from {where}")
     for ch in chapters:
         out += ["", f"## {ch.title}", "", f"Source: `{ch.file}`", ""]
         uses = collections.Counter(); used_by = collections.Counter()
@@ -515,7 +536,7 @@ def selftest() -> int:
         (r / "A").mkdir()
         (r / "B").mkdir()
         (r / "book" / "preamble.tex").write_text("\\newtheorem{prop}{Proposition}\\newtheorem{assump}{Assumption}\n")
-        (r / "book" / "references.tex").write_text("\\begin{thebibliography}{9}\\bibitem{K1} Key, One (2000)\n\\bibitem{K2} Key, Two (2001)\\end{thebibliography}")
+        (r / "book" / "references.tex").write_text("% a header comment\n\\begin{thebibliography}{9}\\bibitem{K1} Key, One (2000)\n\\bibitem{K2} Key, Two (2001). \\url{https://example.org/two.pdf}\\end{thebibliography}")
         (r / "book" / "book.tex").write_text(
             "\\part{P}\\chapter*{Preface}Hi \\ref{a:prop}.\n"
             "\\chapter{First}\\input{../A/a}\n"
@@ -543,6 +564,10 @@ def selftest() -> int:
         ok(g.edges[("ch:b", "a:ass", "xref")] == 1)                                            # linking text in book.tex
         ok(g.edges[("a:prop", "a:prop", "ref")] == 0 and ("a:prop", "a:eq", "ref") not in g.edges)   # a label inside itself is no edge
         ok(g.edges[("a:ass", "bib:K1", "cites")] == 1 and g.edges[("b:prop", "bib:K2", "cites")] == 1)
+        ok(nodes["bib:K1"].title.startswith("Key, One") and nodes["bib:K1"].url == "" and nodes["bib:K2"].url == "https://example.org/two.pdf"
+           and "example.org" not in nodes["bib:K2"].title, (nodes["bib:K1"], nodes["bib:K2"]))
+        ok("https://example.org/two.pdf" in to_markdown(g) and 'URL="https://example.org/two.pdf"' in to_dot(g)
+           and '"b:prop" -> "bib:K2" [style=dashed]' in to_dot(g))
         ok(any("missing" in p for p in g.problems) and any("K9" in p for p in g.problems), g.problems)
         ok(not any("ignored" in p for p in g.problems))                                        # comments are skipped
         ok(chapter_links(g)[("ch:b", "ch:a")] == 2, chapter_links(g))
