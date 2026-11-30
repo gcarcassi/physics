@@ -1,25 +1,6 @@
-\documentclass[aps,pra,10pt,twocolumn,floatfix,nofootinbib]{revtex4-1}
-
-\usepackage{bbm}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{amsfonts}
-\usepackage{amsthm}
-
-\newtheorem{thm}{Theorem}[section]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
-
-\theoremstyle{definition}
-\newtheorem{defn}[thm]{Definition}
-\newtheorem*{assump1}{Classical assumption}
-\newtheorem*{assump2}{Determinism and Reversibility assumption}
-
-\begin{document}
-
-\section{Notes for Dirac (spin) equation}
+% Chapter source (converted from a standalone paper for the book; see book/book.tex).
+% Label prefix: ft:
+\section{The Dirac (spin) equation}
 \begin{align*}
 &\xi^a\equiv\{t, q^i, -E, p_i\} \\
 &\xi^a(s)\\
@@ -89,9 +70,9 @@ H &= B^i s_i \\
 \end{align*}
 
 
-\section{Notes for classical Field Theory}
+\section{Classical field theory}
 
-Use roman letters for phase space indexes. Use greek letters for space-time indexes.
+The particle-mechanics equations below are those of proposition~\ref{cd:prop:relativistic_hamiltons_equations}. Use roman letters for phase space indexes. Use greek letters for space-time indexes.
 
 Particle mechanics:
 \begin{align*}
@@ -200,8 +181,3 @@ If so:
 &\pi^\alpha = -\pi\partial^\alpha s \\
 \end{align*}
 $\pi^\alpha$ points in the direction of max $s$ increase, and it's modulus is $\pi$. It's divergence is the change of $\pi$ along $s$. Which we can use to translate the equations of motion. Note that all derivatives of $\mathcal{H}$ are taken at $x^\alpha$ constant (we are changing the value of the field, not the position).
-
-
-
-
-\end{document}
