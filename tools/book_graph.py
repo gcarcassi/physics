@@ -270,15 +270,17 @@ class Reader:
 
 
 # ---- putting the book together --------------------------------------------------------------------
-def build(root: pathlib.Path = ROOT) -> Graph:
+def build(root: pathlib.Path = ROOT, tiny: bool = False) -> Graph:
+    """tiny=True reads the condensed edition (book/tiny_book.tex and the tiny_*.tex files it inputs)."""
     g = Graph()
     book = root / "book"
-    pre = (book / "preamble.tex").read_text() if (book / "preamble.tex").exists() else ""
+    px = "tiny_" if tiny else ""
+    pre = (book / f"{px}preamble.tex").read_text() if (book / f"{px}preamble.tex").exists() else ""
     theorems = theorem_envs(pre) | {"thrm", "thm", "cor", "lem", "prop", "defn", "assump"}
-    ref_file = book / "references.tex"
+    ref_file = book / f"{px}references.tex"
     if ref_file.exists():
         g.bib = bibliography(ref_file.read_text())
-    book_tex = (book / "book.tex").read_text()
+    book_tex = (book / f"{px}book.tex").read_text()
     structure, stripped = book_structure(book_tex)
     g.add(Node("book", "root", "Book"))
     part, readers = "book", []
@@ -292,8 +294,9 @@ def build(root: pathlib.Path = ROOT) -> Graph:
             continue
         n_ch = sum(1 for n in g.nodes.values() if n.kind == "chapter") + 1
         inputs = re.findall(r"\\input\{([^}]*)\}", stripped[start:stop])
-        files = [i for i in inputs if i not in ("references", "preamble")]
-        stem = pathlib.Path(files[0]).stem if files else f"chapter{n_ch}"
+        skip = ("references", "preamble", px + "references", px + "preamble")
+        files = [i for i in inputs if i not in skip]
+        stem = pathlib.Path(files[0]).stem.removeprefix(px) if files else f"chapter{n_ch}"
         src = (pathlib.Path(files[0]).as_posix().lstrip("./").replace("../", "") + ".tex") if files else "book/book.tex"
         ch = g.add(Node(f"ch:{stem}", "chapter", title, f"ch:{stem}", parent=part, file=src, line=line))
         rd = Reader(g, ch, theorems, "book/book.tex")
@@ -304,7 +307,7 @@ def build(root: pathlib.Path = ROOT) -> Graph:
             rd.read(text[pos:m.start()], 1 + stripped.count("\n", 0, start + pos))
             pos = m.end()
             rel = m.group(1)
-            if rel in ("references", "preamble"):
+            if rel in skip:
                 continue
             p = (book / (rel + ".tex")).resolve()
             if not p.exists():
@@ -572,6 +575,15 @@ def selftest() -> int:
         ok(not any("ignored" in p for p in g.problems))                                        # comments are skipped
         ok(chapter_links(g)[("ch:b", "ch:a")] == 2, chapter_links(g))
         ok(nodes["part1"].kind == "part" and "ch:a" in nodes and "ch:b" in nodes and len([n for n in nodes.values() if n.kind == "chapter"]) == 2)
+        for f in ("book/book.tex", "book/preamble.tex", "book/references.tex"):          # the same fixture as a tiny edition
+            src = (r / f).read_text()
+            if f.endswith("book.tex"):
+                src = src.replace("../A/a", "../A/tiny_a").replace("../B/b", "../B/tiny_b")
+            (r / "book" / ("tiny_" + pathlib.Path(f).name)).write_text(src)
+        (r / "A" / "tiny_a.tex").write_text((r / "A" / "a.tex").read_text())
+        (r / "B" / "tiny_b.tex").write_text((r / "B" / "b.tex").read_text())
+        gt = build(r, tiny=True)
+        ok(set(gt.nodes) == set(g.nodes) and dict(gt.edges) == dict(g.edges) and gt.nodes["ch:a"].file.endswith("tiny_a.tex"), (sorted(gt.nodes), sorted(g.nodes)))
         js = to_json(g)
         ok(json.loads(json.dumps(js))["edges"] and "digraph" in to_dot(g) and "Map of the book" in to_markdown(g))
     print(f"book_graph: {n_ok[0]} checks ok")
@@ -586,11 +598,12 @@ def main(argv=None) -> int:
     ap.add_argument("--dot", metavar="FILE")
     ap.add_argument("--md", metavar="FILE")
     ap.add_argument("--pdf", metavar="DIR")
+    ap.add_argument("--tiny", action="store_true", help="read the condensed edition (book/tiny_book.tex)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    g = build(pathlib.Path(a.root))
+    g = build(pathlib.Path(a.root), tiny=a.tiny)
     if a.stats or not (a.json or a.dot or a.md or a.pdf):
         print(json.dumps(stats(g), indent=1))
         for p in g.problems[:40]:
