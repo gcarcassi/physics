@@ -1,26 +1,5 @@
-\documentclass[aps,pra,10pt,twocolumn,floatfix,nofootinbib]{revtex4-1}
-
-\usepackage{bbm}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{amsfonts}
-\usepackage{amsthm}
-
-\newtheorem{thm}{Theorem}[section]
-\newtheorem{cor}[thm]{Corollary}
-\newtheorem{lem}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
-
-\theoremstyle{definition}
-\newtheorem{defn}[thm]{Definition}
-\newtheorem*{assump1}{Classical assumption}
-\newtheorem*{assump2}{Determinism and Reversibility assumption}
-
-\begin{document}
-
-\section{Notes for Lagrangian}
-
+% Chapter source (converted from a standalone paper for the book; see book/book.tex).
+% Label prefix: lag:
 Define a Lagrangian $L : T\mathcal{Q} \rightarrow \mathbb{R}$. Define the action $S = \int_{t_0}^{t_1} L dt$. Minimize/maximize the action $\delta S = 0$. Obtain the Euler-Lagrange equations $\partial_{q^i}L-d_t \partial_{\dot{q}^i}L=0$.
 
 When is the minimization/maximization problem well defined? Conjecture: it is only well defined when L is twice differentiable and concave in $\dot{q}^i$ (hyper-regular).
@@ -44,4 +23,4 @@ Therefore in a region where $\partial_{\dot{q}}\partial_{\dot{q}}L = 0$, the onl
 
 If the minimization/maximization of the action is well defined only if the Lagrangian is convex, then functions that do not satisfy this requirement are not to be considered valid Lagrangians. This means that all Lagrangians will have a corresponding Hamiltonian. But the reverse is not true: all twice differentiable functions are valid Hamiltonian and only the convex in $p$ will have a corresponding Lagrangian. That is: the space of valid Hamiltonian systems is bigger than that of valid Lagrangian systems.
 
-\end{document}
+In the derivation, convexity in the momenta is not assumed: the Hamiltonian turns out to be convex as a consequence of kinematic equivalence (proposition~\ref{cd:prop:lagrangian}). The question raised here is whether convexity is also necessary for the variational problem to make sense.

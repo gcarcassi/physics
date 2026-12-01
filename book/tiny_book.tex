@@ -1,0 +1,91 @@
+% The book. Build with: python3 tools/build_book.py (or make)
+% Every chapter is the source of a former standalone paper, \input from its own
+% directory, so \ref/\cite work across chapters. Labels are prefixed per chapter
+% (cl:, ccm:, cd:, info:, ...).
+\input{tiny_preamble}
+
+\title{The Foundations of Physics\\[0.6em]\large Collected Papers and Notes of Gabriele Carcassi}
+\author{Gabriele Carcassi}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+This volume gathers the papers and working notes of Gabriele Carcassi on the
+foundations of physics. It is based on his work, much of it written with
+Christine A.\ Aidala; each chapter lists its authors. The common question is how
+much of classical and quantum particle mechanics follows from a few simple,
+physically motivated assumptions. Part~I is the derivation: from how states are
+distinguished and labeled, with deterministic and reversible evolution, to
+Hamiltonian, relativistic, Lagrangian and quantum mechanics. Part~II collects
+shorter and more tentative pieces. This is the tiny edition: the chapters are
+condensed and set in small type; \texttt{book.pdf} is the full text.
+
+\tableofcontents
+
+
+\part{Deriving Particle Mechanics}
+
+\chapter{From Physical Assumptions to Classical and Quantum Hamiltonian and Lagrangian Particle Mechanics}
+\shorttitle{Classical and Quantum Hamiltonian and Lagrangian Mechanics}
+\chaptermeta{Gabriele Carcassi, Christine A. Aidala, David J. Baker, Lydia Bieri}{2015CompleteDerivation/completeDerivation.tex}{2018-04-25}
+The full derivation (2015, revised 2018). Its argument from counting the labels
+that identify states, which replaces three earlier papers, is in
+section~\ref{cd:sec:counting}.
+
+\input{../2015CompleteDerivation/tiny_completeDerivation}
+
+\part{Drafts and Working Notes}
+
+\chapter{Hamiltonian Mechanics Is Conservation of Information}
+\chaptermeta{Gabriele Carcassi, Christine A. Aidala}{2017HamiltonianInformation/hamiltonianInformation.tex}{2017-11-14}
+A 2017 draft. It reads the counting idea of section~\ref{cd:sec:counting} as information:
+the symplectomorphisms of proposition~\ref{cd:prop:symplectomorphism} are the
+transformations that preserve it.
+
+\input{../2017HamiltonianInformation/tiny_hamiltonianInformation}
+
+\chapter{Notes on Understanding the Lagrangian}
+\chaptermeta{Gabriele Carcassi}{Notes/UnderstandingLagrangian.tex}{2017-02-16}
+The derivation obtains the Lagrangian from kinematic equivalence
+(section~\ref{cd:sec:Lagrangian}, proposition~\ref{cd:prop:lagrangian}); this note (2017) asks when
+the variational problem is well defined, conjecturing that it needs a twice
+differentiable Lagrangian, convex in the velocities.
+
+\input{../Notes/tiny_UnderstandingLagrangian}
+
+\chapter{Notes on Galilean and Lorentz Transformations in Phase Space}
+\chaptermeta{Gabriele Carcassi}{Notes/GalileanLorentzTransformationInPhaseSpace.tex}{2017-03-18}
+Notes (2017) on boosts: the Galilean Hamiltonian is not invariant because time is
+treated inconsistently. Extended phase space (section~\ref{cd:sec:relativity}) fixes this and gives
+proposition~\ref{cd:prop:relativistic_hamiltons_equations}.
+
+\input{../Notes/tiny_GalileanLorentzTransformationInPhaseSpace}
+
+\chapter{Notes on the Dirac (Spin) Equation and Classical Field Theory}
+\chaptermeta{Gabriele Carcassi}{2015FieldTheory/fieldTheory.tex}{2020-08-04}
+Raw notes on the free-particle Hamiltonian in spacetime form, the Klein--Gordon
+equation, spin as a Poisson-bracket system toward the Dirac equation
+(see proposition~\ref{cd:prop:antistates}), and classical field theory, in the extended phase
+space of section~\ref{cd:sec:relativity}.
+
+\input{../2015FieldTheory/tiny_fieldTheory}
+
+\chapter{Notes on Quantum Hydrodynamics}
+\chaptermeta{Gabriele Carcassi}{2018FluidDynamicsQuantumNotes/notes.tex}{2018-12-12}
+Notes (2018): the wave function $\psi = r e^{i\theta}$ in the Schr\"odinger equation of
+proposition~\ref{cd:prop:schroedinger_equation} gives fluid-dynamic equations for amplitude and phase.
+
+\begingroup
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}\setcounter{equation}{0}
+\input{../2018FluidDynamicsQuantumNotes/tiny_notes}
+\endgroup
+
+% thebibliography starts its own unnumbered chapter titled Bibliography, so no \chapter*{} here
+\input{tiny_references}
+
+\end{document}

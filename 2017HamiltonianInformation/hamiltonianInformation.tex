@@ -1,102 +1,11 @@
-\newif\ifjournal
-%\journaltrue
-\journalfalse
-
-\ifjournal
-	\documentclass[smallextended]{svjour3} 
-\else 
-	\documentclass[aps,pra,10pt,twocolumn,floatfix,nofootinbib]{revtex4-1}
-\fi
-
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{amsfonts}
-\usepackage{dutchcal}
-\usepackage{braket}
-\usepackage{enumitem}
-
-\usepackage{tikz}
-\usetikzlibrary{calc}
-\usepackage{calculator}
-\usepackage{standalone}
-
-\numberwithin{equation}{section}
-
-\ifjournal
-	\spnewtheorem{assump}{Assumption}{\bf}{\it}
-	\renewcommand{\theassump}{\Roman{assump}}
-	\spnewtheorem{prop}[equation]{Proposition}{\bf}{\rm}
-	\spnewtheorem{thrm}[equation]{Theorem}{\bf}{\it}
-
-	\newenvironment{rationale}{\emph{Rationale}.}{\hfill\(\qed\)}
-	\newenvironment{justification}{\emph{Justification}.}{\hfill\(\qed\)}
-	\renewenvironment{proof}{\emph{Proof}.}{\hfill\(\qed\)}
-\else
-	% Theorem definitions using amsthm
-
-	\usepackage{amsthm}
-
-	\renewcommand\thesubsection{\thesection.\Alph{subsection}}
-	\renewcommand{\theequation}{\thesection.\arabic{equation}}
-
-	\newtheorem{assump}{Assumption}
-	\renewcommand*{\theassump}{\Roman{assump}}
-	\newtheorem{thrm}[equation]{Theorem}
-
-	\theoremstyle{definition}
-	\newtheorem{prop}[equation]{Proposition}
-
-	\newenvironment{rationale}{\emph{Rationale}.}{\qed}
-	\newenvironment{justification}{\emph{Justification}.}{\qed}
-	\renewenvironment{proof}{\emph{Proof}.}{\qed}
-
-\fi
-
-
-%TODO: decide on identity function typesetting
-\newcommand{\id}{\textrm{id}}
-
-\newcommand{\journal}[1]{\ifjournal#1\fi}
-\newcommand{\arxiv}[1]{\ifjournal\else#1\fi}
-
-\renewcommand{\descriptionlabel}[1]{%
-	\hspace\labelsep \upshape\bfseries #1:%
-}
-
-\begin{document}
-
-\title{DRAFT \\ Hamiltonian mechanics is conservation of information \\ (or why isolated systems conserve energy)}
-\author{Gabriele Carcassi, Christine A. Aidala}
-
-\ifjournal
-	\institute{G. Carcassi \at
-		University of Michigan, Ann Arbor, MI 48109 \\
-		\email{carcassi@umich.edu}           %  \\
-	}
-\else
-	\affiliation{University of Michigan, Ann Arbor, MI 48109}
-\fi
-
-%\ifjournal
-%	% As the page margins are so large, the full title does not fit
-%	\titlerunning{From physical principles to classical and quantum particle mechanics}
-%\fi
-
-\date{\today}
-
-% Journal format has this before the abstract
-\journal{\maketitle}
-	
+% Chapter source (converted from a standalone paper for the book; see book/book.tex).
+% Label prefix: info:
 \begin{abstract}
-\textbf{This manuscript is a work in progress.} Ideas are constantly reshaped to find more precise and elegant arguments. It is provided as is to stimulate discussion.  \textbf{Make sure you have the latest version from http://assumptionsofphysics.org}
+\textbf{This manuscript is a work in progress.} Ideas are constantly reshaped to find more precise and elegant arguments. It is provided as is to stimulate discussion.
 
 In this work we show that the canonical transformations of classical Hamiltonian mechanics are exactly the transformations that preserve information.
 \end{abstract}
 
-\arxiv{\maketitle}
-
-\section{Introduction}
 
 \section{Distributions as observer dependent}
 
@@ -119,7 +28,7 @@ Densities, though, are not invariant. Intuitively, if we change units of the den
 m &=\int_V \rho_x(\mathbf{x}) dV_x = \int_V \rho_y(\mathbf{y}) dV_y \\
 &=\int_V\rho_y(\mathbf{y}) \left|\frac{\partial \mathbf{y}}{\partial \mathbf{x}}\right| dV_x
 \end{align*}
-\begin{equation}\label{density_transformation}
+\begin{equation}\label{info:density_transformation}
 \rho_x(\mathbf{x}) = \rho_y(\mathbf{y}) \left|\frac{\partial \mathbf{y}}{\partial \mathbf{x}}\right|
 \end{equation}
 the density is multiplied by the Jacobian of the transformation.
@@ -131,7 +40,7 @@ I(\rho_x) &=-\int \rho_x(\mathbf{x}) \ln (\rho_x(\mathbf{x})) dV_x \\
 &=-\int \rho_y(\mathbf{y}) \ln (\rho_y(\mathbf{y}) \left|\frac{\partial \mathbf{y}}{\partial \mathbf{x}}\right|) dV_y \\
 &=-\int \rho_y(\mathbf{y}) \ln (\rho_y(\mathbf{y})) dV_y - \int \rho_y(\mathbf{y}) \ln (\left|\frac{\partial \mathbf{y}}{\partial \mathbf{x}}\right|) dV_y
 \end{align*}
-\begin{equation}\label{entropy_transformation}
+\begin{equation}\label{info:entropy_transformation}
 I(\rho_x) =I(\rho_y) - \int \rho_y(\mathbf{y}) \ln (\left|\frac{\partial \mathbf{y}}{\partial \mathbf{x}}\right|) dV_y
 \end{equation}
 The reason is that, in the continuous case, the information entropy is not an absolute number of bits. In fact, if the distribution is over a continuous variable, it would take an infinite amount of information to specify an element. Instead it's the relative number of bits needed to identify an element compared to a uniform distribution over a unit size. For example, to specify an element within a uniform distribution between $[0,2]$ we need a bit more than to specify an element within a uniform distribution between $[0,1]$. If we change coordinates we also change our reference therefore the information entropy appears to change.
@@ -144,13 +53,13 @@ In statistics, one starts with the probability measure: a function $Pr : \sigma(
 
 Given the situation, though, a question arises spontaneously: what if we wanted to define densities at each point on a manifold such that they \emph{were} invariant? This may be desirable for something like a mass distribution, which we would like to think like coordinate independent function of the point: the fact that some mass is in a particular state should be objective and therefore independent on the choice of coordinates. What kind of mathematical structure would we get? We already know that such manifold would have to be differentiable, because only on a set of coordinates that are differentiable we can define the Jacobian and therefore we can properly transform the density and the information entropy. What other structure is needed?
 
-As we'll see, the answer is: we need, and only need, a symplectic structure: the type of structure we have in phase space for Hamiltonian mechanics, with its conjugate quantities and Poisson brackets. And if we require such distributions and their information entropy to be preserved over time, we get Hamiltonian motion.
+As we'll see, the answer is: we need, and only need, a symplectic structure: the type of structure we have in phase space for Hamiltonian mechanics, with its conjugate quantities and Poisson brackets. And if we require such distributions and their information entropy to be preserved over time, we get Hamiltonian motion. The derivation reaches the same structure from physical assumptions, through invariant densities (section~\ref{cd:sec:reducibility}); there it is a symplectomorphism that preserves them (proposition~\ref{cd:prop:symplectomorphism}).
 
 \section{Single degree of freedom}
 
 We begin with studying the simplest case, one with a single degree of freedom. In this case, it is easy to show that canonical transformations preserve both the probability and the information entropy.
 
-Suppose we have a distribution in phase space $\rho(q, p)$ and perform a canonical change variables $Q=Q(q.p)$ $P=P(q,p)$. The Jacobian of the transformation $|J| = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial P}{\partial q} \frac{\partial Q}{\partial p} = \{Q, P\}$ is equal to the Poisson bracket between $Q$ and $P$. But the definition of a canonical transformation is that it preserves the Poisson brackets: $\{q,p\} = \{Q, P\} = 1$. Therefore we have
+Suppose we have a distribution in phase space $\rho(q, p)$ and perform a canonical change variables $Q=Q(q,p)$, $P=P(q,p)$. The Jacobian of the transformation $|J| = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial P}{\partial q} \frac{\partial Q}{\partial p} = \{Q, P\}$ is equal to the Poisson bracket between $Q$ and $P$. But the definition of a canonical transformation is that it preserves the Poisson brackets: $\{q,p\} = \{Q, P\} = 1$. Therefore we have
 \begin{align}
 \rho(q, p) &= \rho(Q,P) \\
 I(\rho(q,p)) &= I(\rho(Q,P))
@@ -161,15 +70,13 @@ Conversely, suppose we have a transformation that preserves the density and the 
 
 We can formalize this intuition using symplectic geometry. A distribution is a function $\varrho : \mathcal{M} \rightarrow \mathbb{R}$ that at each point gives the value of the density measured over a standardized invariant (canonical) unit. For example, for a mass distribution over phase space, it would be in $\frac{Kg}{m \times Kg \frac{m}{s}} = \frac{s}{m^2}$. Canonical units measure in a standard way the count of possible states.
 
-Given of two smooth variables $f,g \in C^\infty(\mathcal{M})$ of phase space, we have an operation $\{ f , g \} : C^\infty(\mathcal{M}) \times C^\infty(\mathcal{M}) \rightarrow C^\infty(\mathcal{M})$ that tells us, at each point, the scale factor between the area in units of $(f,g)$ and the area in canonical units. As in the example before, it would be $\frac{\textsf{units}(f) \times \textsf{units}(g)}{m \times Kg \frac{m}{s}}$. We have $\rho(f,g) = \frac{\varrho(q,p)}{\{ f , g \}}$. Note that the density cannot be expressed in terms of those variables if the bracket is zero.
+Given two smooth variables $f,g \in C^\infty(\mathcal{M})$ of phase space, we have an operation $\{ f , g \} : C^\infty(\mathcal{M}) \times C^\infty(\mathcal{M}) \rightarrow C^\infty(\mathcal{M})$ that tells us, at each point, the scale factor between the area in units of $(f,g)$ and the area in canonical units. As in the example before, it would be $\frac{\textsf{units}(f) \times \textsf{units}(g)}{m \times Kg \frac{m}{s}}$. We have $\rho(f,g) = \frac{\varrho(q,p)}{\{ f , g \}}$. Note that the density cannot be expressed in terms of those variables if the bracket is zero.
 
 Given two vectors $v,w \in T\mathcal{M}$ we have a form $\omega(v,w) : T\mathcal{M} \times T\mathcal{M} \rightarrow \mathbb{R}$ that returns the area of the infinitesimal surface given by those two vectors in canonical units. The form is linear $\omega(u,\alpha v+ \beta w)=\alpha\omega(u, v)+\beta\omega(u,w)$ since we are just combining rectangular shapes. The form is skew-symmetric as the area does not change under a $90$ degree rotation $\omega(v,w) = \omega(w,-v) = -\omega(w,v)$.
 
 Two variables $q,p$ are canonical if they measure area in canonical units. For example, if $m \times Kg \frac{m}{s}$ is the canonical unit, angle in radians and angular momentum in $Kg \frac{m^2}{s}$ are canonical. By the previous definitions, if $q,p$ are canonical then $\{ q , p \} = 1$ and $\omega = dq \wedge dp$.
 
 The area given by vectors $e_q$ and $e_p$ is unitary in canonical units. If we express it in units of $(f,q)$ we have the scale factor $\{ f , g \}$. We can do so by using the differentials $(df\wedge dg) (e_q, e_p) = df(e_q)\wedge dg(e_p) - df(e_p)\wedge dg(e_q)$. Each element extracts the component of the vector along the variable. Therefore we obtain $\{ f , g \} = \frac{\partial f}{\partial q} \frac{\partial g}{\partial p}- \frac{\partial f}{\partial p} \frac{\partial g}{\partial q}$, the standard expression for the Poisson bracket. This can then be understood, instead of in terms of flow, in terms of ratio of areas, which is also confirmed by its units.
-
-To express the density in terms of two generic variables $(f, g)$ we need to know the area given by a square in the standardized units. This allows to express the density in terms of the units of $(f, g)$ instead of the standardized unit. This means that given the two variables $f,g \in C^\infty(\mathcal{M})$ on phase space, we must have an operation $\{ f , g \} : C^\infty(\mathcal{M}) \times C^\infty(\mathcal{M}) \rightarrow C^\infty(\mathcal{M})$ that tells us, at each point, the scale factor between the area in units of $(f,g)$ and the area in standardized units. As in the example before, it would be $\frac{\textsf{units}(f) \times \textsf{units}(g)}{m \times Kg \frac{m}{s}}$.
 
 We can integrate the density using $\int_{\Sigma}\varrho \, \omega(d\Sigma)$. $\varrho \, \omega(d\Sigma)$, in fact, will give us the amount of the distribution in the infinitesimal area. Note that $\int_{\Sigma}\varrho \, \omega(d\Sigma) = \int_{\Sigma}\frac{\varrho}{\{f,g\}} \, \{f,g\} \omega(d\Sigma) =\int_{\Sigma}\rho(f,g) \, df\wedge dg$. That is, we can express integration in any coordinates for which the Poisson bracket is non-zero.
 
@@ -180,12 +87,12 @@ If we require the distribution and its information entropy to be preserved throu
 S^q \equiv \frac{dq}{dt} &= \frac{\partial H}{\partial p} \\
 S^p \equiv \frac{dp}{dt} &= - \frac{\partial H}{\partial q}
 \end{align} 
-where the vector field $S$ tells us the infinitesimal displacement of each state. This can be understood in terms of simple vector calculus. As time passes, both the distribution value and the volume where it is defined are conserved. This means that $S$, as a vector field, is divergence free. As such, it admits a potential such that $S = \mathrm{curl}(H)$ which leads to the previous equations.
+where the vector field $S$ tells us the infinitesimal displacement of each state. This can be understood in terms of simple vector calculus. As time passes, both the distribution value and the volume where it is defined are conserved. This means that $S$, as a vector field, is divergence free. As such, it admits a potential such that $S = \mathrm{curl}(H)$ which leads to the previous equations, Hamilton's equations (proposition~\ref{cd:prop:hamiltons_equations}).
 
 
 We are now in a position to ``have our invariant distribution and integrate it too". On the symplectic structure, our density is a scalar function $\varrho : \mathcal{M} \rightarrow \mathbb{R}$. It has the two form $\rho \omega$ associate with it, in case we want to speak the language of differential geometry, and it has the function $\rho(q,p)$ in local coordinate, in case we want to speak the language of statistics and define quantities like the information entropy.
 
-\section{Multiple degree of freedom}
+\section{Multiple degrees of freedom}
 
 The generalization to multiple degrees of freedom is conceptually very simple: not only we will need to preserve the distribution and the entropy, but we will do it for each independent degree of freedom. One needs to be careful, though, as it may be misconstrued to mean something much stronger that it actually is.
 
@@ -202,9 +109,11 @@ $\omega = \frac{dq\wedge dp}{\{q,p\}}$
 $\varrho \omega = \rho(q,p) dq\wedge dp$
 
 
-\section{Something}
+\section{Transported distributions}
 
-\begin{prop}
+The maps studied here are the self-symplectomorphisms of proposition~\ref{cd:prop:symplectomorphism}.
+
+\begin{prop}\label{info:transported_coordinates}
 	Transported coordinates are canonical. Distributions are function of the point and are transported.
 \end{prop}
 
@@ -216,7 +125,7 @@ $\rho(q^i, p_j) : \mathbb{R}^{2n} \rightarrow \mathbb{R}$ integrable and differe
 
 $\hat{\rho} : (T^*\mathcal{Q}, \omega) \rightarrow \mathbb{R}$ such that $\hat{\rho} = \rho \circ F^{-1 }$. $\hat{\rho}(\hat{q}^i, \hat{p}_j) = \hat{\rho} \circ (\hat{q}^i, \hat{p}_j)^{-1} = \rho \circ F^{-1} \circ (q^i \circ F^{-1}, p_i \circ F^{-1}) ^ {-1}= \rho \circ F^{-1} \circ F \circ (q^i, p_j) ^ {-1} = \rho \circ (q^i, p_j) ^ {-1} = \rho (q^i, p_j)$.
 
-\begin{prop}
+\begin{prop}\label{info:marginals}
 	Canonical transformations transport marginal distributions and preserve independence.
 \end{prop}
 
@@ -236,16 +145,10 @@ Suppose we can write $\rho=\prod\rho_i(q^i,p_i)$. Then $1 = \int_{\mathcal{M}} \
 Conjecture: the manifold for the marginal distributions is not always a cotangent bundle.
 
 
-\begin{prop}
+\begin{prop}\label{info:mutual_information}
 	Canonical transformations transport mutual information.
 \end{prop}
 
 If $F$ canonical transformation, $I_{ij} = \int_{T^*\mathcal{Q}} \rho \log (\frac{\rho}{\rho_i \rho_j}) dq^n dp_n = \int_{T^*\mathcal{Q}} \hat{\rho} \log (\frac{\hat{\rho}}{\hat{\rho}_i \hat{\rho}_j}) dq^n dp_n = \hat{I}_{ij}$.
 
 Suppose $I_{ij} = \int_{T^*\mathcal{Q}} \rho \log (\frac{\rho}{\rho_i \rho_j}) dq^n dp_n = \int_{T^*\mathcal{Q}} \hat{\rho} \log (\frac{\hat{\rho}}{\hat{\rho}_i \hat{\rho}_j}) dq^n dp_n = \hat{I}_{ij}$ for all $\rho$. Then $\rho(q^i, p_j)=\hat{\rho}(\hat{q}^i, \hat{p}_j)$ and $\rho_i(q^i, p_i)=\hat{\rho}_i(\hat{q}^i, \hat{p}_i)$. In particular, if $I_{ij} = \hat{I}_{ij} = 0$ if $i\neq j$ we can write $\rho=\prod\rho_i(q^i,p_i) = \hat{\rho} = \prod\rho_i(\hat{q}^i,\hat{p}_i)$. $F$ is a canonical transformation as it preserves independence of marginal distributions.
-
-\begin{thebibliography}{0}
-	
-\end{thebibliography}
-
-\end{document}
