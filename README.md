@@ -10,6 +10,15 @@ All papers are chapters of one book, with shared cross-references and a single b
     python3 tools/build_book.py          # builds book/book.pdf with latexmk
     python3 tools/build_book.py --force  # rebuild from scratch
 
+## The tiny edition
+
+A condensed edition of the book for quick reading: 9pt type, narrow margins, supporting arguments (rationales, justifications, proofs) in footnotesize and a two-column bibliography, with shorter linking text and a condensed introduction. It is 48 pages (the full book is 96) and keeps every proposition, label and cross-reference. Each chapter has a `tiny_` copy next to the original (`2015CompleteDerivation/tiny_completeDerivation.tex`, ...) together with `book/tiny_book.tex`, `book/tiny_preamble.tex` and `book/tiny_references.tex`.
+
+    python3 tools/build_book.py --tiny           # builds book/tiny_book.pdf (or: make tiny)
+    python3 tools/book_graph.py --tiny --stats   # the graph of the tiny edition
+
+The tiny edition also cites some further reading that the full book does not, listed below under "Discrete models and measurement". Edits to the full text are not copied into the `tiny_` files automatically.
+
 ## The book as a graph
 
 ![fig](book/graph.svg)
@@ -52,6 +61,16 @@ Manuscripts from the [OpenAI math release](https://github.com/openai/math) ([for
 14. [362] OpenAI, [Global classical solutions of the three-dimensional relativistic Vlasov-Maxwell system](https://github.com/openai/math/blob/main/preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf). Distributions over relativistic phase space evolving under their own fields.
 
 In the book graph these appear as yellow note nodes that link to the release. Only the links are used; none of the release is copied here. These connections are thematic: none of these results is used in the derivation.
+
+### Discrete models and measurement (tiny edition only)
+
+15. S. Seifnashri, S.-H. Shao, *Non-Invertible Quantum Cellular Automata I: Microscopic Definition of Non-Invertible Symmetries*, [arXiv:2611.22928](https://arxiv.org/abs/2611.22928).
+16. E. Grandjean, T. Grente, *Descriptive complexity for minimal time of cellular automata*, [arXiv:1902.05720](https://arxiv.org/abs/1902.05720).
+17. W. Holdhusen, B. M. McAmis, A. Rahmani, *Classical Cellular Automaton for Measurement-Only Entanglement Transitions*, [arXiv:2609.28743](https://arxiv.org/abs/2609.28743).
+18. D. A. Bailey, K. A. Lindsey, *A Game of Life on Penrose tilings*, [arXiv:1708.09301](https://arxiv.org/abs/1708.09301).
+19. S. Mukherjee, J. R. Hance, *Limits of Absoluteness of Observed Events in Timelike Scenarios: A No-Go Theorem*, [arXiv:2510.26562](https://arxiv.org/abs/2510.26562).
+
+Cellular automata are deterministic local evolutions, and the invertible ones are deterministic and reversible evolutions of a discrete state space. Paper 15 treats the non-invertible quantum ones as locality-preserving channels, which sit outside the class where, by paper 1, deterministic and reversible evolution is unitary. Paper 17 reproduces a measurement-only qubit chain with a classical automaton, which bears on measurement as a process separate from unitary evolution. Papers 16 and 18 are peripheral (logical characterizations of real-time automata; automata on quasiperiodic tilings). Paper 19 is a Wigner's-friend-type no-go result; the tiny edition notes only that it is compatible with reading the state as a description relative to what is accessible. These links are thematic and have not been checked against the derivation. The abstracts were read, not the full texts. Wolfson (*Quantum Inaccessibility*, [arXiv:2511.03843](https://arxiv.org/abs/2511.03843)) is already item 7.
 
 ### How they connect
 
